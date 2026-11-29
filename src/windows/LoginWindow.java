@@ -11,6 +11,7 @@ import ui.themes.BaseTheme;
 
 import java.awt.Dimension;
 
+
 public class LoginWindow extends JFrame {
         public LoginWindow(MainNavigator navigator) {
                 setTitle("Login Window");
@@ -54,6 +55,17 @@ public class LoginWindow extends JFrame {
                                 (myPanel.getHeight() - loginButton.getHeight()) / 2 + 80);
 
                 loginButton.addActionListener((event) -> {
+                        String usuario = textField.getText().trim();
+                        String clave = new
+                        String(passwordField.getPassword());
+
+                        if (usuario.isEmpty() || clave.isEmpty()){
+
+                                javax.swing.JOptionPane.showMessageDialog(
+
+                                        this, "Ingrese usuario y contraseña");
+                                        return;
+                        }
                         navigator.setAction("grades");
                 });
 
