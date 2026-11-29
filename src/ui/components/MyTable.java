@@ -3,6 +3,8 @@ package ui.components;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -16,6 +18,7 @@ import ui.themes.Theme;
 public class MyTable extends JTable {
     private Theme theme;
     private DefaultTableModel model;
+    private int lastSelectedRow = -1;
 
     public MyTable(String[] cStrings, Object[][] rData, Theme theme) {
         this.theme = theme;
@@ -42,6 +45,18 @@ public class MyTable extends JTable {
         styleHeader();
         setData(rData);
 
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                int clickedRow = rowAtPoint(e.getPoint());
+                if (clickedRow == -1 || clickedRow == lastSelectedRow) {
+                    clearSelection();
+                    lastSelectedRow = -1;
+                } else {
+                    lastSelectedRow = clickedRow;
+                }
+            }
+        });
     }
 
     private void styleCells() {
@@ -68,6 +83,31 @@ public class MyTable extends JTable {
 
     public void addRow(Object[] row) {
         model.addRow(row);
+    }
+
+    public boolean removeSelectedRow() {
+        int selectedRow = getSelectedRow();
+        if (selectedRow == -1) {
+            return false;
+        }
+        model.removeRow(selectedRow);
+        lastSelectedRow = -1;
+        return true;
+    }
+
+    public double getAverage() {
+        int rowCount = model.getRowCount();
+        if (rowCount == 0) {
+            return -1;
+        }
+
+        double sum = 0;
+        for (int i = 0; i < rowCount; i++) {
+            Object value = model.getValueAt(i, 1);
+            sum += Double.parseDouble(value.toString());
+        }
+
+        return sum / rowCount;
     }
 
     public JScrollPane inScrollPane() {

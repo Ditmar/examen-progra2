@@ -14,9 +14,11 @@ public class MainNavigator {
     }
 
     public void setAction(String actionRoute) {
-        if (actionRoute == "login") {
+// el == compara si son el mismo objeto en memoria y no el texto por eso falla aveces
+// por eso es mejor usar equals() para comparar el contenido del string
+        if ("login".equals(actionRoute)) {
             showLogin();
-        } else if (actionRoute == "grades") {
+        } else if ("grades".equals(actionRoute)) {
             showGrades();
         }
     }

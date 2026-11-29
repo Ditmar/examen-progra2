@@ -20,12 +20,10 @@ public class LoginWindow extends JFrame {
                 setVisible(true);
                 setLayout(null);
 
-                // use of the panel
                 BaseTheme baseTheme = new BaseTheme();
                 MyPanel myPanel = new MyPanel(baseTheme, 10, null);
                 myPanel.setSize(new Dimension(500, 400));
                 add(myPanel);
-                // center mypanel
                 myPanel.setLocation((getWidth() - myPanel.getWidth()) / 2, (getHeight() - myPanel.getHeight()) / 2);
 
                 javax.swing.JLabel label = new javax.swing.JLabel("Login");

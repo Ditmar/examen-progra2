@@ -1,8 +1,8 @@
 # Examen práctico: Gestor de notas
 
 **Materia:** Programación 2
-**Nombre:** ______________________________
-**Fecha de entrega:** _____________________
+**Nombre:** Andres Ronald Basualdo Martinez
+**Fecha de entrega:** 28/11/2026
 
 ## 1. Contexto
 
