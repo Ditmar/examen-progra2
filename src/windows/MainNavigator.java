@@ -14,9 +14,13 @@ public class MainNavigator {
     }
 
     public void setAction(String actionRoute) {
-        if (actionRoute == "login") {
+        // equals()compara el contenido de las cadenas.
+        // == compara las referencias de los objetos.
+        if
+         ("login".equals(actionRoute)) {
             showLogin();
-        } else if (actionRoute == "grades") {
+        } else if
+        ("grades".equals(actionRoute)) {
             showGrades();
         }
     }

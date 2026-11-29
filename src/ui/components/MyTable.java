@@ -77,5 +77,29 @@ public class MyTable extends JTable {
         scrollPane.getViewport().setBackground(theme.primaryBase());
         return scrollPane;
     }
+public boolean removeSelectedRow(){
+    int row = getSelectedRow();
 
+    if (row == -1){
+        return false;
+    }
+
+model.removeRow(convertRowIndexToModel(row));
+        return true;
+    }
+
+    public double getAverage() {
+        int total = model.getRowCount();
+
+        if (total == 0) {
+            return 0;
+        }
+
+        double sum = 0;
+
+        for (int i = 0; i < total; i++){
+            sum += ((Number)model.getValueAt(i, 1)).doubleValue();
+        }
+        return sum / total;
+    }
 }
